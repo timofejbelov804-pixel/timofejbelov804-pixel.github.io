@@ -1,1 +1,164 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: #1e293b;
+  background-image: 
+    linear-gradient(rgba(248, 250, 252, 0.92), rgba(248, 250, 252, 0.92)),
+    url('https://www.transparenttextures.com/patterns/brick-wall.png');
+  background-attachment: fixed;
+  line-height: 1.5;
+  padding-bottom: 88px;
+}
+.container { max-width: 720px; margin: 0 auto; padding: 0 16px; }
 
+/* ВЕРХНЕЕ МЕНЮ */
+.top-nav {
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  z-index: 99;
+  padding: 10px 0;
+}
+.nav-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 10px;
+  gap: 8px;
+}
+.nav-btn {
+  text-decoration: none;
+  color: #1e40af;
+  background: #e0e7ff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+  white-space: nowrap;
+  text-align: center;
+  flex: 1;
+}
+.nav-btn:active { background: #c7d2fe; }
+.nav-btn.active {
+  background: #1e40af;
+  color: #ffffff;
+}
+
+/* ШАПКА */
+header {
+  background: linear-gradient(135deg, #1e3a8a, #172554);
+  color: #fff;
+  padding: 35px 16px 45px;
+  text-align: center;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 10px 20px -10px rgba(30, 58, 138, 0.4);
+  margin-bottom: 20px;
+}
+header h1 { font-size: 1.7rem; margin-bottom: 10px; letter-spacing: 0.5px; }
+header p { font-size: 1.05rem; opacity: .85; }
+
+h2 {
+  font-size: 1.3rem;
+  margin: 28px 0 14px;
+  color: #1e293b;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+}
+
+/* УСЛУГИ */
+.service {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border-left: 4px solid #2563eb;
+}
+.service-name { font-weight: 500; color: #334155; }
+.service-price { color: #ea580c; font-weight: 700; white-space: nowrap; font-size: 1.05rem; }
+
+/* ГАЛЕРЕЯ */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #e2e8f0;
+  display: block;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border: 3px solid #fff;
+}
+
+/* ПЛАВАЮЩАЯ КНОПКА */
+.call-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #e2e8f0;
+  z-index: 100;
+}
+.call-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 688px;
+  margin: 0 auto;
+  background: #ea580c;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4);
+  transition: transform .1s;
+}
+.call-btn:active { transform: scale(.98); background: #c2410c; }
+.call-btn svg { width: 22px; height: 22px; }
+
+/* ПРЕИМУЩЕСТВА НА ГЛАВНОЙ */
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.feature {
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+.feature-icon { font-size: 1.5rem; }
+
+footer {
+  text-align: center;
+  font-size: .85rem;
+  color: #475569;
+  padding: 24px 16px 8px;
+  font-weight: 500;
+}
