@@ -162,3 +162,49 @@ footer {
   padding: 24px 16px 8px;
   font-weight: 500;
 }
+/* --- СТИЛИ ДЛЯ СТРАНИЦЫ УСЛУГИ --- */
+.service-page-text {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 20px;
+  border-left: 4px solid #ea580c;
+  font-size: 1.05rem;
+}
+.service-page-text p {
+  margin-bottom: 15px;
+}
+.service-page-text ul {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+.service-page-text li {
+  margin-bottom: 8px;
+}
+
+/* Кнопка "Назад к услугам" */
+.back-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #1e40af;
+  background: #e0e7ff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  transition: background 0.2s;
+}
+.back-btn:active { background: #c7d2fe; }
+
+/* Делаем карточки услуг в списке кликабельными */
+.service-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.service-link:hover .service {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
