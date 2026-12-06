@@ -11,8 +11,8 @@
   }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    color: #1e293b; /* Новый темно-синий текст */
-    background: #f1f5f9; /* Светло-серый фон */
+    color: #1e293b;
+    background: #f1f5f9;
     line-height: 1.5;
     padding-bottom: 88px;
   }
@@ -36,28 +36,26 @@
     padding: 0 10px;
     gap: 8px;
   }
+  
+  /* Теперь все кнопки сверху выглядят одинаково */
   .nav-btn {
     text-decoration: none;
-    color: #1e40af; /* Синий текст */
-    background: #e0e7ff; /* Светло-синий фон кнопки */
-    padding: 8px 14px;
+    color: #1e40af;
+    background: #e0e7ff;
+    padding: 10px 14px;
     border-radius: 8px;
     font-weight: 600;
     font-size: 0.9rem;
     transition: background 0.2s;
     white-space: nowrap;
+    text-align: center;
+    flex: 1; /* Кнопки растягиваются равномерно */
   }
   .nav-btn:active { background: #c7d2fe; }
-  .nav-btn.call {
-    background: #ea580c; /* Оранжевая кнопка "Позвонить" */
-    color: #fff;
-    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3);
-  }
-  .nav-btn.call:active { background: #c2410c; }
 
   /* --- ШАПКА --- */
   header {
-    background: linear-gradient(135deg, #1e3a8a, #172554); /* Глубокий синий градиент */
+    background: linear-gradient(135deg, #1e3a8a, #172554);
     color: #fff;
     padding: 35px 16px 45px;
     text-align: center;
@@ -88,11 +86,11 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.04); /* Мягкая тень */
-    border-left: 4px solid #2563eb; /* Синяя полоска слева */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border-left: 4px solid #2563eb;
   }
   .service-name { font-weight: 500; color: #334155; }
-  .service-price { color: #ea580c; font-weight: 700; white-space: nowrap; font-size: 1.05rem; } /* Оранжевая цена */
+  .service-price { color: #ea580c; font-weight: 700; white-space: nowrap; font-size: 1.05rem; }
 
   /* Галерея */
   .gallery {
@@ -111,7 +109,7 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   }
 
-  /* Плавающая кнопка звонка (снизу) */
+  /* Плавающая кнопка звонка (снизу) - оставляем оранжевой и большой */
   .call-bar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -129,7 +127,7 @@
     width: 100%;
     max-width: 688px;
     margin: 0 auto;
-    background: #ea580c; /* Оранжевая кнопка */
+    background: #ea580c;
     color: #fff;
     text-decoration: none;
     font-size: 1.15rem;
@@ -152,13 +150,13 @@
 </head>
 <body>
 
-<!-- ВЕРХНЕЕ МЕНЮ (Липкое) -->
+<!-- ВЕРХНЕЕ МЕНЮ (Все кнопки одинаковые) -->
 <div class="top-nav">
   <div class="nav-container">
     <a href="#services" class="nav-btn">Услуги и цены</a>
     <a href="#works" class="nav-btn">Фото работ</a>
     <!-- Замени номер телефона в ссылке ниже -->
-    <a href="tel:+375XXXXXXXXX" class="nav-btn call">Позвонить</a>
+    <a href="tel:+375XXXXXXXXX" class="nav-btn">Позвонить</a>
   </div>
 </div>
 
