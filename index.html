@@ -6,52 +6,100 @@
 <title>Мастер на час — услуги и цены</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    color: #1f2933;
-    background: #f7f9fc;
+    color: #1e293b; /* Новый темно-синий текст */
+    background: #f1f5f9; /* Светло-серый фон */
     line-height: 1.5;
-    padding-bottom: 88px; /* место под плавающую кнопку */
+    padding-bottom: 88px;
   }
   .container { max-width: 720px; margin: 0 auto; padding: 0 16px; }
 
-  /* Шапка */
-  header {
-    background: linear-gradient(135deg, #2563eb, #1e40af);
-    color: #fff;
-    padding: 28px 16px 32px;
-    text-align: center;
+  /* --- ВЕРХНЕЕ МЕНЮ --- */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 99;
+    padding: 10px 0;
   }
-  header h1 { font-size: 1.6rem; margin-bottom: 8px; }
-  header p { font-size: 1rem; opacity: .9; }
+  .nav-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .nav-btn {
+    text-decoration: none;
+    color: #1e40af; /* Синий текст */
+    background: #e0e7ff; /* Светло-синий фон кнопки */
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:active { background: #c7d2fe; }
+  .nav-btn.call {
+    background: #ea580c; /* Оранжевая кнопка "Позвонить" */
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(234, 88, 12, 0.3);
+  }
+  .nav-btn.call:active { background: #c2410c; }
+
+  /* --- ШАПКА --- */
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #172554); /* Глубокий синий градиент */
+    color: #fff;
+    padding: 35px 16px 45px;
+    text-align: center;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+    box-shadow: 0 10px 20px -10px rgba(30, 58, 138, 0.4);
+    margin-bottom: 10px;
+  }
+  header h1 { font-size: 1.7rem; margin-bottom: 10px; letter-spacing: 0.5px; }
+  header p { font-size: 1.05rem; opacity: .85; }
 
   /* Заголовки секций */
   h2 {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     margin: 28px 0 14px;
-    color: #1e3a8a;
+    color: #1e293b;
+    scroll-margin-top: 70px;
+    font-weight: 700;
   }
 
   /* Услуги */
   .service {
-    background: #fff;
+    background: #ffffff;
     border-radius: 12px;
-    padding: 14px 16px;
+    padding: 16px;
     margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04); /* Мягкая тень */
+    border-left: 4px solid #2563eb; /* Синяя полоска слева */
   }
-  .service-name { font-weight: 600; }
-  .service-price { color: #2563eb; font-weight: 700; white-space: nowrap; }
+  .service-name { font-weight: 500; color: #334155; }
+  .service-price { color: #ea580c; font-weight: 700; white-space: nowrap; font-size: 1.05rem; } /* Оранжевая цена */
 
   /* Галерея */
   .gallery {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
+    margin-bottom: 20px;
   }
   .gallery img {
     width: 100%;
@@ -60,9 +108,10 @@
     border-radius: 12px;
     background: #e2e8f0;
     display: block;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
   }
 
-  /* Плавающая кнопка звонка */
+  /* Плавающая кнопка звонка (снизу) */
   .call-bar {
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -80,17 +129,17 @@
     width: 100%;
     max-width: 688px;
     margin: 0 auto;
-    background: #16a34a;
+    background: #ea580c; /* Оранжевая кнопка */
     color: #fff;
     text-decoration: none;
     font-size: 1.15rem;
     font-weight: 700;
     padding: 16px;
     border-radius: 14px;
-    box-shadow: 0 4px 14px rgba(22,163,74,.35);
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4);
     transition: transform .1s;
   }
-  .call-btn:active { transform: scale(.98); }
+  .call-btn:active { transform: scale(.98); background: #c2410c; }
   .call-btn svg { width: 22px; height: 22px; }
 
   footer {
@@ -103,6 +152,16 @@
 </head>
 <body>
 
+<!-- ВЕРХНЕЕ МЕНЮ (Липкое) -->
+<div class="top-nav">
+  <div class="nav-container">
+    <a href="#services" class="nav-btn">Услуги и цены</a>
+    <a href="#works" class="nav-btn">Фото работ</a>
+    <!-- Замени номер телефона в ссылке ниже -->
+    <a href="tel:+375XXXXXXXXX" class="nav-btn call">Позвонить</a>
+  </div>
+</div>
+
 <header>
   <h1>Мастер на час</h1>
   <p>Быстро, качественно, с гарантией. Выезд в день обращения.</p>
@@ -110,7 +169,7 @@
 
 <main class="container">
 
-  <h2>Услуги и цены</h2>
+  <h2 id="services">Услуги и цены</h2>
 
   <div class="service">
     <span class="service-name">Установка розетки / выключателя</span>
@@ -133,7 +192,7 @@
     <span class="service-price">от 40 руб.</span>
   </div>
 
-  <h2>Примеры работ</h2>
+  <h2 id="works">Примеры работ</h2>
   <div class="gallery">
     <!-- Замените src на ссылки на ваши фотографии -->
     <img src="https://picsum.photos/seed/w1/600" alt="Работа 1">
@@ -145,10 +204,10 @@
   <footer>© Мастер на час. Все права защищены.</footer>
 </main>
 
-<!-- Плавающая кнопка звонка -->
+<!-- Плавающая кнопка звонка (снизу) -->
 <div class="call-bar">
   <!-- Замените +375XXXXXXXXX на ваш реальный номер -->
-  <a class="call-btn" href="tel:+375297824251">
+  <a class="call-btn" href="tel:+375XXXXXXXXX">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
     </svg>
