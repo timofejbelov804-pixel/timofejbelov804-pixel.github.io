@@ -4,10 +4,10 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   color: #1e293b;
   
-  /* --- НОВЫЙ ФОН С КИРПИЧАМИ --- */
-  background-image: 
-    linear-gradient(rgba(248, 250, 252, 0.92), rgba(248, 250, 252, 0.92)),
-    url('https://www.transparenttextures.com/patterns/brick-wall.png');
+  /* Новый надежный фон с кирпичами */
+  background-color: #f1f5f9;
+  background-image: linear-gradient(rgba(241, 245, 249, 0.85), rgba(241, 245, 249, 0.85)), 
+                    url('https://www.transparenttextures.com/patterns/brick-wall-dark.png');
   background-attachment: fixed;
   
   line-height: 1.5;
