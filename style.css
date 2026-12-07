@@ -309,3 +309,25 @@ footer {
   padding: 24px 16px 8px;
   font-weight: 500;
 }
+/* Галерея для страниц услуг */
+.service-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.service-gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 3px solid #fff;
+  background: #e2e8f0;
+}
+
+/* На узких экранах телефонов ставим фото друг под другом */
+@media (max-width: 480px) {
+  .service-gallery {
+    grid-template-columns: 1fr;
+  }
+}
