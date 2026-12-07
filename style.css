@@ -37,10 +37,10 @@ body {
   text-decoration: none;
   color: #1e40af;
   background: #e0e7ff;
-  padding: 10px 14px;
+  padding: 8px 6px; /* Уменьшили отступы */
   border-radius: 8px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.8rem; /* Чуть уменьшили шрифт */
   transition: background 0.2s;
   white-space: nowrap;
   text-align: center;
