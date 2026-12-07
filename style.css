@@ -108,7 +108,7 @@ h2 {
   border: 3px solid #fff;
 }
 
-/* ПЛАВАЮЩАЯ КНОПКА */
+/* Нижняя панель */
 .call-bar {
   position: fixed;
   left: 0; right: 0; bottom: 0;
@@ -118,27 +118,54 @@ h2 {
   border-top: 1px solid #e2e8f0;
   z-index: 100;
 }
+
+/* Контейнер для двух кнопок */
+.call-actions {
+  display: flex;
+  gap: 10px;
+  max-width: 688px;
+  margin: 0 auto;
+}
+
+/* Оранжевая кнопка звонка (теперь занимает оставшееся место) */
 .call-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: 100%;
-  max-width: 688px;
-  margin: 0 auto;
+  gap: 8px;
+  flex: 1; /* Растягивает кнопку */
   background: #ea580c;
   color: #fff;
   text-decoration: none;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  padding: 16px;
+  padding: 16px 10px;
   border-radius: 14px;
   box-shadow: 0 4px 14px rgba(234, 88, 12, 0.4);
   transition: transform .1s;
+  white-space: nowrap;
 }
 .call-btn:active { transform: scale(.98); background: #c2410c; }
-.call-btn svg { width: 22px; height: 22px; }
+.call-btn svg { width: 20px; height: 20px; }
 
+/* Фиолетовая кнопка Вайбер */
+.btn-viber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #7360f2;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 16px 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(115, 96, 242, 0.4);
+  transition: transform .1s;
+}
+.btn-viber:active { transform: scale(.98); background: #5a49d6; }
+.btn-viber svg { width: 22px; height: 22px; fill: currentColor; }
 /* ПРЕИМУЩЕСТВА НА ГЛАВНОЙ */
 .features {
   display: flex;
