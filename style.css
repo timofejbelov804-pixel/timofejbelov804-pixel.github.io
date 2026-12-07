@@ -154,6 +154,10 @@ h2 {
   font-weight: 500;
 }
 .feature-icon { font-size: 1.5rem; }
+.feature {
+  /* ... то, что там уже есть ... */
+  border-left: 4px solid #2563eb; /* Синяя полоска */
+}
 
 footer {
   text-align: center;
