@@ -1,4 +1,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
+/* Убираем синюю подсветку при нажатии на телефоне */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
 html { scroll-behavior: smooth; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
