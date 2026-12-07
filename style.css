@@ -331,3 +331,9 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+/* Убираем обводку со всех кнопок и ссылок */
+a, button {
+  border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
