@@ -249,7 +249,40 @@
     // Запускаем загрузку при старте
     loadReviews();
   </script>
+  <!-- Блок с отзывами -->
+  <h2 style="text-align: center; margin-top: 30px;">Отзывы клиентов</h2>
+  <p style="text-align: center; color: #64748b; font-size: 0.9rem; margin-bottom: 20px;">Что говорят люди о моей работе</p>
+  
+  <div class="reviews-section">
+    <!-- Пример отзыва (можешь добавлять новые, копируя этот блок) -->
+    <div class="review-card">
+      <div class="review-header">
+        <span class="review-name">Елена</span>
+        <span class="review-stars">★★★★★</span>
+      </div>
+      <div class="review-text">
+        «Собирали шкаф-купе и вешали телевизор. Александр приехал быстро, привез весь свой инструмент. Очень аккуратно работает, после себя всё убрал.»
+      </div>
+    </div>
+  </div>
 
+  <!-- Форма отправки отзыва -->
+  <div class="review-form">
+    <h3>Оставить отзыв</h3>
+    <!-- Вставляем твою ссылку из Formspree -->
+    <form action="https://formspree.io/f/xdezeakq" method="POST">
+      <div class="form-group">
+        <input type="text" name="Имя" placeholder="Ваше имя и фамилия" required>
+      </div>
+      <div class="form-group">
+        <textarea name="Отзыв" placeholder="Напишите ваш отзыв..." required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Отправить</button>
+    </form>
+  </div>
+
+  <footer>© Мастер на час. Все права защищены.</footer>
+</main>
   <footer>© Мастер на час. Все права защищены.</footer>
 </main>
 
