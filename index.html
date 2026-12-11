@@ -272,42 +272,44 @@
   </div>
 </div>
 
-<!-- СКРИПТ ДЛЯ ЗВЕЗД -->
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const starBtns = document.querySelectorAll('.star-btn');
-    const ratingInput = document.getElementById('ratingValue');
-    const ratingError = document.getElementById('ratingError');
-    const form = document.querySelector('.review-form form');
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Теперь мы ищем кнопки с классом star-btn
+      const starBtns = document.querySelectorAll('.star-btn');
+      const ratingInput = document.getElementById('ratingValue');
+      const ratingError = document.getElementById('ratingError');
+      const form = document.querySelector('.review-form form');
 
-    const activeColor = '#fbbf24'; // Золотой
-    const inactiveColor = '#cbd5e1'; // Серый
+      const activeColor = '#fbbf24'; // Золотой
+      const inactiveColor = '#cbd5e1'; // Серый
 
-    starBtns.forEach(btn => {
-      btn.addEventListener('click', function() {
-        const value = parseInt(this.getAttribute('data-value'));
-        ratingInput.value = value; 
-        ratingError.style.display = 'none';
+      starBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const value = parseInt(this.getAttribute('data-value'));
+          ratingInput.value = value; 
+          ratingError.style.display = 'none';
 
-        starBtns.forEach(b => {
-          const svg = b.querySelector('.star');
-          if (parseInt(b.getAttribute('data-value')) <= value) {
-            svg.style.fill = activeColor;
-          } else {
-            svg.style.fill = inactiveColor;
-          }
+          // Закрашиваем нужное количество звезд внутри кнопок
+          starBtns.forEach(b => {
+            const svg = b.querySelector('.star');
+            if (parseInt(b.getAttribute('data-value')) <= value) {
+              svg.style.fill = activeColor;
+            } else {
+              svg.style.fill = inactiveColor;
+            }
+          });
         });
       });
-    });
 
-    form.addEventListener('submit', function(e) {
-      if (ratingInput.value === '0') {
-        e.preventDefault();
-        ratingError.style.display = 'block';
-      }
+      // Запрет на отправку без оценки
+      form.addEventListener('submit', function(e) {
+        if (ratingInput.value === '0') {
+          e.preventDefault();
+          ratingError.style.display = 'block';
+        }
+      });
     });
-  });
-</script>
+  </script>
 
 </body>
 </html>
