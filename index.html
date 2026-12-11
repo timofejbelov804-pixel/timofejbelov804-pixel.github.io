@@ -194,12 +194,58 @@
         <input type="text" name="Имя" placeholder="Ваше имя и фамилия" required>
       </div>
       
-      <!-- Выбор оценки (от 1 до 10) -->
+           <!-- Выбор оценки (от 1 до 10) -->
       <div class="form-group">
-        <label style="display: block; margin-bottom: 8px; font-size: 0.95rem; color: #1e293b; font-weight: 500;">Оцените работу (от 1 до 10):</label>
+        <label style="display: block; margin-bottom: 12px; font-size: 1rem; color: #1e293b; font-weight: 600;">Оцените работу (от 1 до 10):</label>
         
         <input type="hidden" name="Оценка" id="ratingValue" value="0" required>
         
+        <!-- Обертка для звезд -->
+        <div id="starRating" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          
+          <button type="button" class="star-btn" data-value="1" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+          <button type="button" class="star-btn" data-value="2" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+          <button type="button" class="star-btn" data-value="3" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+          <button type="button" class="star-btn" data-value="4" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+          <button type="button" class="star-btn" data-value="5" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+          <button type="button" class="star-btn" data-value="6" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+          <button type="button" class="star-btn" data-value="7" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+          <button type="button" class="star-btn" data-value="8" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+          <button type="button" class="star-btn" data-value="9" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+          <button type="button" class="star-btn" data-value="10" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
+            <svg class="star" width="45" height="45" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+
+        </div>
+        <div id="ratingError" style="color: #dc2626; font-size: 0.85rem; margin-top: 5px; display: none;">Пожалуйста, выберите оценку</div>
+      </div>
         <!-- Звезды. div с id="starRating" реагирует на клики -->
         <div id="starRating" style="display: flex; gap: 6px; cursor: pointer; user-select: none; flex-wrap: wrap;">
           <svg class="star" data-value="1" width="36" height="36" viewBox="0 0 24 24" fill="#cbd5e1" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
