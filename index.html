@@ -6,6 +6,7 @@
 <title>Мастер на час — Главная</title>
 <link rel="stylesheet" href="style.css">
 <style>
+  /* --- СТИЛИ ДЛЯ КАРТОЧЕК ПРЕИМУЩЕСТВ --- */
   .features-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -56,6 +57,47 @@
     font-size: 0.85rem;
     color: #64748b;
     line-height: 1.4;
+  }
+
+  /* --- СТИЛИ ДЛЯ ЗВЕЗД (ИЗ ТВОЕГО КОДА) --- */
+  .star-rating {
+    --star-size: 32px;
+    --star-gap: 4px;
+    --star-on: #fbbf24; /* Золотой */
+    --star-off: #cbd5e1; /* Серый */
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 380px;
+  }
+  .star-rating .star {
+    width: var(--star-size);
+    height: var(--star-size);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: default;
+    color: var(--star-off);
+    transition: color .15s ease, transform .15s ease;
+  }
+  .star-rating .star svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 6;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+  .star-rating .star.is-on { color: var(--star-on); }
+  
+  .star-rating.is-interactive .star { cursor: pointer; }
+  .star-rating.is-interactive .star:hover { transform: scale(1.12); }
+  .star-rating .star:focus-visible {
+    outline: 2px solid var(--star-on);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 </style>
 </head>
@@ -135,19 +177,8 @@
     <div class="review-card">
       <div class="review-header">
         <span class="review-name">Елена</span>
-        <div style="display: flex; gap: 2px;">
-          <!-- 10 жирных звезд для отзыва -->
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fbbf24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        </div>
+        <!-- Вставляем блок со звездами (только для чтения) -->
+        <div class="star-rating" data-rating="10" data-max="10" data-readonly="true" style="max-width: 180px;"></div>
       </div>
       <div class="review-text">«Собирали шкаф-купе и вешали телевизор. Александр приехал быстро, привез весь свой инструмент. Очень аккуратно работает, после себя всё убрал.»</div>
     </div>
@@ -162,40 +193,13 @@
       
       <div class="form-group">
         <label style="display: block; margin-bottom: 12px; font-size: 1rem; color: #1e293b; font-weight: 600;">Оцените работу (от 1 до 10):</label>
+        
+        <!-- Скрытое поле для отправки оценки на почту -->
         <input type="hidden" name="Оценка" id="ratingValue" value="0" required>
         
-        <div id="starRating" style="display: flex; gap: 2px; justify-content: space-between;">
-          <button type="button" class="star-btn" data-value="1" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-          <button type="button" class="star-btn" data-value="2" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-          <button type="button" class="star-btn" data-value="3" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-          <button type="button" class="star-btn" data-value="4" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-          <button type="button" class="star-btn" data-value="5" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-          <button type="button" class="star-btn" data-value="6" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-          <button type="button" class="star-btn" data-value="7" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-          <button type="button" class="star-btn" data-value="8" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-          <button type="button" class="star-btn" data-value="9" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-          <button type="button" class="star-btn" data-value="10" style="background: none; border: none; padding: 0; cursor: pointer; outline: none;">
-            <svg class="star" width="32" height="32" viewBox="0 0 24 24" fill="#cbd5e1"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-          </button>
-        </div>
+        <!-- Интерактивный блок со звездами -->
+        <div class="star-rating" id="my-rating" data-rating="0" data-max="10" data-readonly="false"></div>
+        
         <div id="ratingError" style="color: #dc2626; font-size: 0.85rem; margin-top: 5px; display: none;">Пожалуйста, выберите оценку</div>
       </div>
       
@@ -229,39 +233,67 @@
 </div>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const starBtns = document.querySelectorAll('.star-btn');
-    const ratingInput = document.getElementById('ratingValue');
-    const ratingError = document.getElementById('ratingError');
-    const form = document.querySelector('.review-form form');
+  (function () {
+    var STAR_SVG =
+      '<svg viewBox="-24 -24 48 48" aria-hidden="true">' +
+      '<path d="M0,-17 L5,-6.87 L16.17,-5.25 L8.09,2.62 L9.99,13.75 L0,8.5 ' +
+      'L-9.99,13.75 L-8.09,2.62 L-16.17,-5.25 L-5,-6.87 Z"/></svg>';
 
-    const activeColor = '#fbbf24';
-    const inactiveColor = '#cbd5e1';
+    function init(root) {
+      var max = parseInt(root.dataset.max || '5', 10);
+      var value = parseFloat(root.dataset.rating || '0');
+      var readonly = root.dataset.readonly !== 'false';
 
-    starBtns.forEach(btn => {
-      btn.addEventListener('click', function() {
-        const value = parseInt(this.getAttribute('data-value'));
-        ratingInput.value = value; 
-        ratingError.style.display = 'none';
+      root.innerHTML = '';
+      root.setAttribute('role', readonly ? 'img' : 'radiogroup');
+      if (readonly) root.setAttribute('aria-label', 'Рейтинг ' + value + ' из ' + max);
+      else root.classList.add('is-interactive');
 
-        starBtns.forEach(b => {
-          const svg = b.querySelector('.star');
-          if (parseInt(b.getAttribute('data-value')) <= value) {
-            svg.style.fill = activeColor;
-          } else {
-            svg.style.fill = inactiveColor;
-          }
-        });
-      });
-    });
-
-    form.addEventListener('submit', function(e) {
-      if (ratingInput.value === '0') {
-        e.preventDefault();
-        ratingError.style.display = 'block';
+      var stars = [];
+      for (var i = 1; i <= max; i++) {
+        var el = document.createElement(readonly ? 'span' : 'button');
+        el.className = 'star';
+        el.innerHTML = STAR_SVG;
+        if (!readonly) {
+          el.type = 'button';
+          el.setAttribute('role', 'radio');
+          el.setAttribute('aria-label', i + ' из ' + max);
+          (function (n) {
+            el.addEventListener('click', function () { set(n); });
+            el.addEventListener('mouseenter', function () { paint(n); });
+          })(i);
+        }
+        root.appendChild(el);
+        stars.push(el);
       }
-    });
-  });
+      if (!readonly) root.addEventListener('mouseleave', function () { paint(value); });
+
+      function paint(n) {
+        stars.forEach(function (s, idx) {
+          s.classList.toggle('is-on', idx < n);
+          if (!readonly) s.setAttribute('aria-checked', idx + 1 === value ? 'true' : 'false');
+        });
+      }
+      function set(n) {
+        value = n;
+        root.dataset.rating = n;
+        paint(n);
+        root.dispatchEvent(new CustomEvent('rating-change', { detail: { value: n } }));
+      }
+      paint(value);
+    }
+
+    document.querySelectorAll('.star-rating').forEach(init);
+
+    // Привязка к форме
+    var ratingEl = document.getElementById('my-rating');
+    if (ratingEl) {
+      ratingEl.addEventListener('rating-change', function (e) {
+        document.getElementById('ratingValue').value = e.detail.value;
+        document.getElementById('ratingError').style.display = 'none';
+      });
+    }
+  })();
 </script>
 
 </body>
