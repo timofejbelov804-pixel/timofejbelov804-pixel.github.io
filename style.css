@@ -35,7 +35,7 @@ body {
   max-width: 720px;
   margin: 0 auto;
   padding: 0 10px;
-  gap: 8px;
+  gap: 6px; /* Расстояние между кнопками */
 }
 .nav-btn {
   text-decoration: none;
