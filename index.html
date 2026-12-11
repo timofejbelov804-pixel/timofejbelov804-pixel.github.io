@@ -148,18 +148,38 @@
 
   </div>
 
-  <!-- ГРАФИК РАБОТЫ -->
-  <h2 style="text-align: center; margin-top: 30px;">График работы</h2>
-  <div style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 20px; text-align: center;">
-    <p style="font-size: 1.1rem; margin-bottom: 10px; color: #1e293b;">
-      <strong>Понедельник – Пятница:</strong> с 9:00 до 21:00
-    </p>
-    <p style="font-size: 1.1rem; margin-bottom: 10px; color: #1e293b;">
-      <strong>Суббота:</strong> с 10:00 до 17:00
-    </p>
-    <p style="font-size: 1.1rem; color: #64748b;">
-      <strong>Воскресенье:</strong> выходной (кроме срочных вызовов)
-    </p>
+   <!-- Новый график работы (карточка) -->
+  <div style="display: flex; justify-content: center; margin: 30px 0;">
+    <div style="width: 100%; max-width: 320px; box-sizing: border-box; padding: 24px; background: #ffffff; border-radius: 20px; box-shadow: 0 4px 20px rgba(60, 80, 120, 0.08);">
+      
+      <!-- Иконка -->
+      <div style="width: 48px; height: 48px; border-radius: 12px; background: #eff6ff; display: grid; place-items: center; margin-bottom: 20px;">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+      </div>
+      
+      <!-- Заголовок -->
+      <h3 style="margin: 0 0 14px; font-size: 17px; font-weight: 700; color: #4B5563;">График работы</h3>
+      
+      <!-- Список -->
+      <ul style="list-style: none; margin: 0; padding: 0;">
+        <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 15px; color: #9CA3AF; border-top: 1px solid #F0F2F6;">
+          <span>Пн – Пт</span>
+          <b style="font-weight: 600; color: #2563eb;">09:00 – 21:00</b>
+        </li>
+        <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 15px; color: #9CA3AF; border-top: 1px solid #F0F2F6;">
+          <span>Суббота</span>
+          <b style="font-weight: 600; color: #2563eb;">10:00 – 17:00</b>
+        </li>
+        <li style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 15px; color: #9CA3AF; border-top: 1px solid #F0F2F6;">
+          <span>Воскресенье</span>
+          <b style="padding: 3px 10px; border-radius: 999px; background: #F3F5F9; color: #9CA3AF; font-size: 13px;">выходной</b>
+        </li>
+      </ul>
+
+    </div>
   </div>
 
   <!-- Блок с отзывами -->
