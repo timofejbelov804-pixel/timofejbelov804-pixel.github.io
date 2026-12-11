@@ -157,6 +157,91 @@
     </div>
 
   </div>
+    <!-- Блок с отзывами -->
+  <h2 style="text-align: center; margin-top: 30px;">Отзывы клиентов</h2>
+  <p style="text-align: center; color: #64748b; font-size: 0.9rem; margin-bottom: 20px;">Что говорят люди о моей работе</p>
+  
+  <!-- Контейнер, куда будут добавляться новые отзывы -->
+  <div class="reviews-section" id="reviews-container">
+    <!-- Пример отзыва (можно удалить, когда появятся реальные) -->
+    <div class="review-card">
+      <div class="review-header">
+        <span class="review-name">Елена</span>
+        <span class="review-stars">★★★★★</span>
+      </div>
+      <div class="review-text">
+        «Собирали шкаф-купе и вешали телевизор. Александр приехал быстро, привез весь свой инструмент. Очень аккуратно работает, после себя всё убрал.»
+      </div>
+    </div>
+  </div>
+
+  <!-- Форма добавления отзыва -->
+  <div class="review-form">
+    <h3>Оставить отзыв</h3>
+    <form id="reviewForm">
+      <div class="form-group">
+        <input type="text" id="reviewName" placeholder="Ваше имя и фамилия" required>
+      </div>
+      <div class="form-group">
+        <textarea id="reviewText" placeholder="Ваш отзыв..." required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Отправить отзыв</button>
+    </form>
+  </div>
+
+  <!-- Скрипт для сохранения и отображения отзывов -->
+  <script>
+    const form = document.getElementById('reviewForm');
+    const container = document.getElementById('reviews-container');
+
+    // Загружаем сохраненные отзывы при открытии страницы
+    function loadReviews() {
+      const savedReviews = JSON.parse(localStorage.getItem('mySiteReviews')) || [];
+      savedReviews.forEach(review => {
+        addReviewToDOM(review.name, review.text);
+      });
+    }
+
+    // Функция добавления отзыва в HTML
+    function addReviewToDOM(name, text) {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      card.innerHTML = `
+        <div class="review-header">
+          <span class="review-name">${name}</span>
+          <span class="review-stars">★★★★★</span>
+        </div>
+        <div class="review-text">«${text}»</div>
+      `;
+      container.prepend(card); // Новые отзывы добавляем в самый верх
+    }
+
+    // Обработка отправки формы
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('reviewName').value;
+      const text = document.getElementById('reviewText').value;
+
+      // Сохраняем в память браузера
+      const savedReviews = JSON.parse(localStorage.getItem('mySiteReviews')) || [];
+      savedReviews.push({ name: name, text: text });
+      localStorage.setItem('mySiteReviews', JSON.stringify(savedReviews));
+
+      // Добавляем на страницу
+      addReviewToDOM(name, text);
+
+      // Очищаем форму
+      form.reset();
+      alert('Спасибо! Ваш отзыв добавлен.');
+    });
+
+    // Запускаем загрузку при старте
+    loadReviews();
+  </script>
+
+  <footer>© Мастер на час. Все права защищены.</footer>
+</main>
   <footer>© Мастер на час. Все права защищены.</footer>
 </main>
 
