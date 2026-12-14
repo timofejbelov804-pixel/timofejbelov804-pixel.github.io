@@ -6,16 +6,16 @@
 <title>Мастер на час — Работы</title>
 <link rel="stylesheet" href="style.css">
 <style>
-  /* Чтобы вертикальные фото мебели не обрезались по краям */
-  .gallery img {
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+  /* Показываем фото полностью, без обрезки */
+  .gallery {
+    align-items: start;
   }
-  /* На узких телефонах можно оставить по 2 в ряд или сделать по 1 */
-  @media (max-width: 480px) {
-    .gallery {
-      grid-template-columns: 1fr 1fr;
-    }
+  .gallery img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    background: #ffffff;
   }
 </style>
 </head>
@@ -41,6 +41,8 @@
     <img src="https://i.ibb.co/MxCMnZjC/shkaf-zerkalo-v2.jpg" alt="Сборка шкафа-купе с зеркалом">
     <img src="https://i.ibb.co/Kz7wgjMZ/karniz.jpg" alt="Монтаж потолочного карниза">
     <img src="https://i.ibb.co/vC129JMp/sushilka.jpg" alt="Навеска полки и сушилки">
+    <img src="https://i.ibb.co/XfnnkBH9/divan.jpg" alt="Диван">
+    <img src="https://i.ibb.co/S4ZS7rp8/komod.jpg" alt="Комод">
   </div>
 
   <footer>© Мастер на час. Все права защищены.</footer>
