@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мастер на час — Главная</title>
- <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='120' fill='%231D4ED8'/%3E%3Cpolygon points='120,56 58,110 78,110 78,184 162,184 162,110 182,110' fill='%23FFFFFF' stroke='%23FFFFFF' stroke-width='14' stroke-linejoin='round'/%3E%3Cpath d='M102 190V156a18 18 0 0 1 36 0V190Z' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<title>Мастер на час в Гродно — Главная</title>
 <link rel="stylesheet" href="style.css">
 <style>
   /* --- СТИЛИ ДЛЯ КАРТОЧЕК ПРЕИМУЩЕСТВ --- */
@@ -60,12 +59,12 @@
     line-height: 1.4;
   }
 
-  /* --- СТИЛИ ДЛЯ ЗВЕЗД (ИЗ ТВОЕГО КОДА) --- */
+  /* --- СТИЛИ ДЛЯ ЗВЕЗД --- */
   .star-rating {
     --star-size: 32px;
     --star-gap: 4px;
-    --star-on: #fbbf24; /* Золотой */
-    --star-off: #cbd5e1; /* Серый */
+    --star-on: #fbbf24;
+    --star-off: #cbd5e1;
     display: flex;
     justify-content: space-between;
     width: 100%;
@@ -114,7 +113,7 @@
 </div>
 
 <header>
-  <h1>Мастер на час</h1>
+  <h1>Мастер на час Гродно</h1>
   <p>Быстро, качественно, с гарантией. Выезд в день обращения.</p>
 </header>
 
@@ -142,17 +141,18 @@
     <div class="feature-card">
       <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
       <div class="feature-title">Выезд до 30 км</div>
-      <div class="feature-desc">Работаю в городе и выезжаю за его пределы</div>
+      <div class="feature-desc">Работаю в Гродно и выезжаю за его пределы</div>
     </div>
     <div class="feature-card">
       <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="40" height="40" fill="none" style="transform: scale(1.2);"><g transform="rotate(30 24 24)" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6V24"/><rect x="19.5" y="24" width="9" height="3.5" rx="1.2" fill="#2563eb"/><path d="M20 27.5H28L33 41H15Z"/><path d="M22 31L20.5 41M24 31V41M26 31L27.5 41" stroke-width="1.5" stroke-opacity="0.7"/></g></svg></div>
       <div class="feature-title">Уборка после работы</div>
       <div class="feature-desc">Работаю с пылесосом и всегда убираю мусор</div>
     </div>
+    <!-- Заменили карточку "Работа без выходных" -->
     <div class="feature-card">
-      <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-      <div class="feature-title">Работа без выходных</div>
-      <div class="feature-desc">Принимаю заявки в будни и на выходных</div>
+      <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="feature-title">Гарантия качества</div>
+      <div class="feature-desc">Отвечаю за результат и аккуратность выполнения работ</div>
     </div>
   </div>
 
@@ -178,7 +178,6 @@
     <div class="review-card">
       <div class="review-header">
         <span class="review-name">Елена</span>
-        <!-- Вставляем блок со звездами (только для чтения) -->
         <div class="star-rating" data-rating="10" data-max="10" data-readonly="true" style="max-width: 180px;"></div>
       </div>
       <div class="review-text">«Собирали шкаф-купе и вешали телевизор. Александр приехал быстро, привез весь свой инструмент. Очень аккуратно работает, после себя всё убрал.»</div>
@@ -194,13 +193,8 @@
       
       <div class="form-group">
         <label style="display: block; margin-bottom: 12px; font-size: 1rem; color: #1e293b; font-weight: 600;">Оцените работу (от 1 до 10):</label>
-        
-        <!-- Скрытое поле для отправки оценки на почту -->
         <input type="hidden" name="Оценка" id="ratingValue" value="0" required>
-        
-        <!-- Интерактивный блок со звездами -->
         <div class="star-rating" id="my-rating" data-rating="0" data-max="10" data-readonly="false"></div>
-        
         <div id="ratingError" style="color: #dc2626; font-size: 0.85rem; margin-top: 5px; display: none;">Пожалуйста, выберите оценку</div>
       </div>
       
@@ -286,7 +280,6 @@
 
     document.querySelectorAll('.star-rating').forEach(init);
 
-    // Привязка к форме
     var ratingEl = document.getElementById('my-rating');
     if (ratingEl) {
       ratingEl.addEventListener('rating-change', function (e) {
